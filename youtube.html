@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Monetize Pro - Premium Mobile Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --card-bg: #141418;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --yt-red: #ff0033;
+      --yt-glow: rgba(255, 0, 51, 0.35);
+      --gold: #fbbf24;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #030304;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Mobile-First Container (Centered on Desktop, Full on Mobile) */
+    .mobile-wrapper {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      padding-bottom: 90px;
+    }
+
+    /* Background Ambient Glow */
+    .glow-orb {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, var(--yt-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navbar */
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 20px;
+      background: var(--yt-red);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px var(--yt-glow);
+    }
+
+    .logo-icon::after {
+      content: '';
+      border-style: solid;
+      border-width: 4px 0 4px 7px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 2px;
+    }
+
+    .badge-live {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding: 28px 20px 20px;
+      text-align: center;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-color);
+      font-size: 11px;
+      font-weight: 600;
+      color: #e4e4e7;
+      padding: 5px 12px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #ff3355, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 6px;
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Primary CTA Button */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ff0033 0%, #cc0029 100%);
+      color: #fff;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--yt-glow);
+      transition: transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Features / Packages */
+    .section {
+      padding: 16px 20px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 0, 51, 0.12);
+      color: var(--yt-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .feature-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .feature-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Lead Capture Form */
+    .form-card {
+      background: linear-gradient(180deg, #18181f 0%, #111115 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-top: 8px;
+    }
+
+    .form-card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .form-card .sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      background: #09090b;
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--yt-red);
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(14, 14, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .price-tag span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .price-tag strong {
+      font-size: 16px;
+      color: var(--gold);
+    }
+
+    .btn-sm {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #10b981;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+      transition: transform 0.35s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast">✅ Request Received! WhatsApp par check karein.</div>
+
+  <div class="mobile-wrapper">
+    <div class="glow-orb"></div>
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <span>YT Studio<span style="color: var(--yt-red);">Pro</span></span>
+      </div>
+      <div class="badge-live">⚡ Fast Approval</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="pill-tag">🔥 100% Organic & AdSense Safe Growth</div>
+      <h1>Apna YouTube Channel <span>Monetize</span> Karein</h1>
+      <p>1,000 Subscribers aur 4,000 Watch Hours ka target poora karein bina kisi copyright ya drop risk ke.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">1K+</div>
+          <div class="stat-label">Real Subs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4000h</div>
+          <div class="stat-label">Watch Time</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">7-10d</div>
+          <div class="stat-label">Est. Delivery</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="scrollToForm()">
+        Start Monetization Now →
+      </button>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+      <div class="section-title">
+        <span>Kya Milega Is Package Mein?</span>
+        <span style="font-size: 11px; color: var(--gold);">Verified ✓</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-box">📈</div>
+        <div class="feature-info">
+          <h3>High-Retention Watch Hours</h3>
+          <p>Non-drop watch time jo YouTube Studio analytics mein safely update hota hai.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-box">🛡️</div>
+        <div class="feature-info">
+          <h3>Zero Policy Violation</h3>
+          <p>Google Ads aur organic promotion methods se 100% safe channel growth.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-box">💬</div>
+        <div class="feature-info">
+          <h3>1-on-1 AdSense Setup Support</h3>
+          <p>Monetization apply karne se lekar PIN verification tak poori guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Form Section -->
+    <section class="section" id="apply-form">
+      <div class="form-card">
+        <h2>Free Channel Audit & Quote</h2>
+        <p class="sub">Apne channel ki details bharein, team 15 min mein contact karegi</p>
+
+        <form onsubmit="handleSubmit(event)">
+          <div class="input-group">
+            <input type="text" id="name" placeholder="Aapka Naam" required />
+          </div>
+          <div class="input-group">
+            <input type="url" id="channel" placeholder="YouTube Channel Link (https://...)" required />
+          </div>
+          <div class="input-group">
+            <input type="tel" id="whatsapp" placeholder="WhatsApp Number (+91)" required />
+          </div>
+          <div class="input-group">
+            <select id="service" required>
+              <option value="" disabled selected>Kya Requirement Hai?</option>
+              <option value="full">Complete Monetization (1K Subs + 4K Hours)</option>
+              <option value="watchtime">Only 4,000 Watch Hours</option>
+              <option value="subs">Only 1,000 Subscribers</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Get Instant Callback 🚀</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="sticky-bottom">
+      <div class="price-tag">
+        <span>Starter Plans From</span>
+        <strong>₹1,499 <small style="font-size:11px; color:#a1a1aa; font-weight:400;">/pack</small></strong>
+      </div>
+      <button class="btn-sm" onclick="scrollToForm()">Book Slot</button>
+    </div>
+  </div>
+
+  <script>
+    function scrollToForm() {
+      document.getElementById('apply-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      e.target.reset();
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
